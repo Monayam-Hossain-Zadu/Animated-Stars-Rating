@@ -1,0 +1,85 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #212121;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 0.3rem;
+}
+
+.rating input {
+    appearance: unset;
+}
+
+.rating label {
+    cursor: pointer;
+}
+
+.rating svg {
+    width: 2rem;
+    height: 2rem;
+    overflow: visible;
+    fill: transparent;
+    stroke: #666;
+    stroke-linejoin: bevel;
+    stroke-dasharray: 12;
+    transition: stroke 0.2s, fill 0.5s;
+}
+
+.rating label:hover svg {
+    stroke: #ffc73a;
+}
+
+.rating input:checked~label svg {
+    transition: 0s;
+    animation: animation 0.75s backwards;
+    fill: #ffc73a;
+    stroke: #ffc73a;
+    stroke-opacity: 0;
+    stroke-dasharray: 0;
+    stroke-linejoin: miter;
+    stroke-width: 8px;
+}
+
+@keyframes animation {
+    0% {
+        transform: scale(1);
+        fill: #ffc73a;
+        fill-opacity: 0;
+        stroke-opacity: 1;
+        stroke: #666;
+        stroke-dasharray: 10;
+        stroke-width: 1px;
+        stroke-linejoin: bevel;
+    }
+    30% {
+        transform: scale(0);
+        fill: #ffc73a;
+        fill-opacity: 0;
+        stroke-opacity: 1;
+        stroke: #666;
+        stroke-dasharray: 10;
+        stroke-width: 1px;
+        stroke-linejoin: bevel;
+    }
+    30.1% {
+        stroke: #ffc73a;
+        stroke-dasharray: 0;
+        stroke-linejoin: miter;
+        stroke-width: 8px;
+    }
+    60% {
+        transform: scale(1.2);
+        fill: #ffc73a;
+    }
+}
